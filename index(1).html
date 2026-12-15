@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101322">
+<title>One Piece · مسیر ماجراجویی</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#171b2e;--panel2:#1d2339;--line:#303751;--text:#f4f5fb;--muted:#a7aec4;--gold:#f4bd55;--cyan:#70d8d0;--pink:#e78bb4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#293052 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.65}
+.wrap{width:min(720px,100%);margin:auto;padding:22px 16px 44px}
+header{padding:12px 2px 22px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1.4px;font-weight:bold}
+h1{font-size:27px;line-height:1.3;margin:7px 0 5px}
+.sub{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,rgba(29,35,57,.97),rgba(20,24,41,.98));border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0002}
+.progress-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.big{font-size:35px;font-weight:800;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums}
+.small{font-size:12px;color:var(--muted)}
+.track{height:13px;border-radius:99px;background:#30364e;overflow:hidden;margin:15px 0 9px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px;transition:width .35s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.stat{background:#111629;border:1px solid #2c344d;border-radius:14px;padding:12px 9px;text-align:center}
+.stat strong{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:16px;margin:0 0 12px}
+.row{display:flex;gap:9px;align-items:center}
+input[type=number]{min-width:0;flex:1;background:#0e1325;border:1px solid #3a4563;color:var(--text);border-radius:12px;padding:13px;font:inherit;font-size:17px;outline:none}
+input:focus{border-color:var(--cyan)}
+button{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#211808;white-space:nowrap}
+.secondary{background:#2b3450;color:var(--text);border:1px solid #46516f}
+.danger{background:#392333;color:#ffc3d5;border:1px solid #70415b}
+.quick{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quick button{flex:1;min-width:70px}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.next strong{font-size:23px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.toggle{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.toggle input{margin-top:5px;accent-color:var(--gold);width:18px;height:18px}
+.history{display:flex;flex-direction:column;gap:8px}
+.entry{display:flex;justify-content:space-between;gap:10px;background:#111629;border:1px solid #2b334b;padding:10px 12px;border-radius:12px;font-size:13px}
+.entry b{color:var(--cyan)}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:12px}
+.footer{font-size:11px;color:#858da6;text-align:center;padding:15px 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(max-width:420px){h1{font-size:24px}.panel{padding:15px}.big{font-size:31px}.stats{gap:6px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">GRAND LINE · WATCH TRACKER</div>
+  <h1>مسیر ماجراجویی وان‌پیس</h1>
+  <div class="sub">پیشرفتت رو ثبت کن؛ هر روز از همون‌جایی ادامه بده که موندی.</div>
+</header>
+
+<section class="panel">
+  <div class="progress-head">
+    <div><div class="small">پیشرفت داستان اصلی</div><div class="big" id="percent">1.4٪</div></div>
+    <div class="small" id="watchedLabel">۱۵ از ۱۰۸۶ قسمت</div>
+  </div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div class="stats">
+    <div class="stat"><strong id="watched">۱۵</strong><span>دیده‌شده</span></div>
+    <div class="stat"><strong id="remaining">۱۰۷۱</strong><span>باقی‌مانده</span></div>
+    <div class="stat"><strong id="days">۱۰۸</strong><span>روز با روزی ۱۰ قسمت</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>امروز چند قسمت دیدی؟</h2>
+  <div class="row">
+    <input id="amount" type="number" min="1" max="100" value="10" inputmode="numeric" aria-label="تعداد قسمت‌های دیده‌شده">
+    <button class="primary" id="add">ثبت تماشا</button>
+  </div>
+  <div class="quick">
+    <button class="secondary" data-n="5">+۵ قسمت</button>
+    <button class="secondary" data-n="10">+۱۰ قسمت</button>
+    <button class="secondary" data-n="15">+۱۵ قسمت</button>
+  </div>
+  <p class="note">عدد واردشده به مجموع قسمت‌های اصلیِ دیده‌شده اضافه می‌شود. فیلرهای فهرست‌شده خودکار از مسیر اصلی کنار گذاشته شده‌اند.</p>
+</section>
+
+<section class="panel">
+  <div class="next">
+    <div><div class="small">قسمت بعدی برای تماشا</div><strong id="nextEpisode">۱۶</strong></div>
+    <div style="text-align:left"><div class="small">آخرین قسمت ثبت‌شده</div><strong id="lastEpisode" style="color:var(--gold)">۱۵</strong></div>
+  </div>
+  <hr>
+  <label class="toggle">
+    <input type="checkbox" id="g8">
+    <span><b style="color:var(--text)">آرک G-8 (قسمت‌های ۱۹۶ تا ۲۰۶) رو هم ببینم.</b><br>این آرک فیلره، اما محبوبه. با فعال‌کردنش ۱۱ قسمت به مسیر تماشات اضافه می‌شه. اگر از قبل به این بخش رسیده‌ای، قبل از تغییر گزینه، پیشرفتت رو بررسی کن.</span>
+  </label>
+</section>
+
+<section class="panel">
+  <h2>گزارش روزانه</h2>
+  <div class="history" id="history"><div class="empty">هنوز گزارشی ثبت نشده.</div></div>
+  <div class="actions">
+    <button class="secondary" id="undo">برگشت آخرین ثبت</button>
+    <button class="danger" id="reset">شروع از اول</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>تنظیمات مسیر</h2>
+  <div class="small">مبنای این نسخه: ۱۱۸۰ قسمت در فهرست مبنا، ۹۴ فیلر خالص برای رد کردن، و ۱۰۸۶ قسمت در مسیر اصلی. شماره فیلرها مطابق فهرستی است که با هم مرور کردیم.</div>
+  <p class="note">فیلرهای حذف‌شده: ۵۴–۶۰، ۹۸–۹۹، ۱۰۲، ۱۳۱–۱۴۳، ۱۹۶–۲۰۶، ۲۲۰–۲۲۵، ۲۷۹–۲۸۳، ۲۹۱–۲۹۲، ۳۰۳، ۳۱۷–۳۱۹، ۳۲۶–۳۳۶، ۳۸۲–۳۸۴، ۴۰۶–۴۰۷، ۴۲۶–۴۲۹، ۴۵۷–۴۵۸، ۴۹۲، ۵۴۲، ۵۷۵–۵۷۸، ۵۹۰، ۶۲۶–۶۲۷، ۷۴۷–۷۵۰، ۷۸۰–۷۸۲، ۸۹۵–۸۹۶، ۹۰۷، ۱۰۲۹–۱۰۳۰.</p>
+</section>
+<div class="footer">پیشرفت فقط در همین مرورگر و همین دستگاه ذخیره می‌شود؛ فایل را حذف نکن و همیشه با همان مرورگر بازش کن.</div>
+</div>
+<script>
+(() => {
+const TOTAL=1180;
+const fillerRanges=[[54,60],[98,99],[102,102],[131,143],[196,206],[220,225],[279,283],[291,292],[303,303],[317,319],[326,336],[382,384],[406,407],[426,429],[457,458],[492,492],[542,542],[575,578],[590,590],[626,627],[747,750],[780,782],[895,896],[907,907],[1029,1030]];
+const KEY='onepiece_tracker_v1';
+const fmt=n=>new Intl.NumberFormat('fa-IR').format(n);
+const dateFmt=s=>{try{return new Intl.DateTimeFormat('fa-IR',{month:'short',day:'numeric'}).format(new Date(s+'T12:00:00'))}catch(e){return s}};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!state || typeof state.watched!=='number') state={watched:15,logs:[],g8:false};
+if(!Array.isArray(state.logs))state.logs=[];
+const $=id=>document.getElementById(id);
+function isFiller(ep){return fillerRanges.some(([a,b])=>ep>=a&&ep<=b) && !(state.g8&&ep>=196&&ep<=206)}
+function target(){let n=0;for(let ep=1;ep<=TOTAL;ep++)if(!isFiller(ep))n++;return n}
+function actualForCount(count){if(count<=0)return 0;let n=0;for(let ep=1;ep<=TOTAL;ep++){if(!isFiller(ep)){n++;if(n===count)return ep}}return TOTAL}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function render(){
+ const t=target(),w=Math.min(state.watched,t),p=Math.min(100,w/t*100),last=actualForCount(w),next=w>=t?'تمام شد':actualForCount(w+1);
+ $('percent').textContent=p.toLocaleString('fa-IR',{maximumFractionDigits:1})+'٪';
+ $('watchedLabel').textContent=fmt(w)+' از '+fmt(t)+' قسمت';
+ $('bar').style.width=p+'%';
+ $('watched').textContent=fmt(w);$('remaining').textContent=fmt(Math.max(0,t-w));
+ $('days').textContent=fmt(Math.ceil(Math.max(0,t-w)/10));
+ $('nextEpisode').textContent=typeof next==='number'?fmt(next):next;
+ $('lastEpisode').textContent=fmt(last);
+ $('g8').checked=!!state.g8;
+ const hist=$('history');hist.innerHTML='';
+ if(!state.logs.length)hist.innerHTML='<div class="empty">هنوز گزارشی ثبت نشده.</div>';
+ else state.logs.slice(-8).reverse().forEach(log=>{
+  const d=document.createElement('div');d.className='entry';
+  const left=document.createElement('span');left.textContent=dateFmt(log.date);
+  const right=document.createElement('b');right.textContent='+'+fmt(log.n)+' قسمت';
+  d.append(left,right);hist.append(d);
+ });
+}
+function add(n){
+ if(!Number.isInteger(n)||n<1||n>100){alert('لطفاً عددی بین ۱ تا ۱۰۰ وارد کن.');return}
+ const t=target();if(state.watched+n>t){n=t-state.watched}
+ if(n<=0){alert('مسیر اصلی رو تموم کردی!');return}
+ state.watched+=n;state.logs.push({date:new Date().toISOString().slice(0,10),n});save();render();
+}
+$('add').addEventListener('click',()=>add(Number($('amount').value)));
+$('amount').addEventListener('keydown',e=>{if(e.key==='Enter')add(Number($('amount').value))});
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.n))));
+$('g8').addEventListener('change',e=>{state.g8=e.target.checked;save();render()});
+$('undo').addEventListener('click',()=>{
+ const last=state.logs.pop();if(!last){alert('هنوز ثبتی وجود نداره.');return}
+ state.watched=Math.max(0,state.watched-last.n);save();render();
+});
+$('reset').addEventListener('click',()=>{
+ if(confirm('مطمئنی می‌خوای همه گزارش‌ها پاک بشن و از قسمت ۱ شروع کنی؟')){
+  state={watched:0,logs:[],g8:state.g8};save();render();
+ }
+});
+save();render();
+})();
+</script>
+</body>
+</html>
